@@ -1,0 +1,1578 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>英语期中考试错题分析</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Noto+Sans+SC:wght@300;400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0f0f13;
+  --surface: #16161d;
+  --surface2: #1e1e28;
+  --surface3: #252533;
+  --border: rgba(255,255,255,0.07);
+  --text: #e8e6f0;
+  --text-soft: rgba(232,230,240,0.55);
+  --text-muted: rgba(232,230,240,0.3);
+  --red: #e05c6a;
+  --red-soft: rgba(224,92,106,0.12);
+  --amber: #d4933a;
+  --amber-soft: rgba(212,147,58,0.12);
+  --teal: #3aada8;
+  --teal-soft: rgba(58,173,168,0.12);
+  --blue: #5b8dd9;
+  --blue-soft: rgba(91,141,217,0.12);
+  --green: #5aa87a;
+  --green-soft: rgba(90,168,122,0.12);
+  --purple: #9b72d4;
+  --purple-soft: rgba(155,114,212,0.12);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+body {
+  font-family: 'Noto Sans SC', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  font-size: 14px;
+  line-height: 1.7;
+  min-height: 100vh;
+}
+
+/* HERO */
+.hero {
+  padding: 48px 20px 40px;
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(160deg, #16161d 0%, #0f0f13 100%);
+  border-bottom: 1px solid var(--border);
+}
+
+.hero::before {
+  content: '';
+  position: absolute;
+  top: -80px; right: -80px;
+  width: 280px; height: 280px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(224,92,106,0.08) 0%, transparent 70%);
+}
+
+.hero::after {
+  content: '';
+  position: absolute;
+  bottom: -60px; left: -60px;
+  width: 200px; height: 200px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(58,173,168,0.06) 0%, transparent 70%);
+}
+
+.hero-eyebrow {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--red);
+  margin-bottom: 14px;
+}
+
+.hero h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 1.2;
+  margin-bottom: 12px;
+  color: var(--text);
+}
+
+.hero-meta {
+  font-size: 12px;
+  color: var(--text-soft);
+  margin-bottom: 24px;
+}
+
+.hero-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+.hero-stat {
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 14px 12px;
+  text-align: center;
+}
+
+.hero-stat-num {
+  font-family: 'Playfair Display', serif;
+  font-size: 24px;
+  font-weight: 700;
+  display: block;
+}
+
+.hero-stat-num.red { color: var(--red); }
+.hero-stat-num.amber { color: var(--amber); }
+.hero-stat-num.green { color: var(--green); }
+
+.hero-stat-label {
+  font-size: 11px;
+  color: var(--text-muted);
+  margin-top: 2px;
+  display: block;
+}
+
+/* NAV */
+.nav {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(15,15,19,0.95);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  overflow-x: auto;
+  scrollbar-width: none;
+  padding: 0 4px;
+}
+.nav::-webkit-scrollbar { display: none; }
+
+.nav-btn {
+  flex-shrink: 0;
+  padding: 14px 16px;
+  border: none;
+  background: transparent;
+  color: var(--text-muted);
+  font-family: 'Noto Sans SC', sans-serif;
+  font-size: 12px;
+  cursor: pointer;
+  transition: color 0.2s;
+  white-space: nowrap;
+  position: relative;
+}
+
+.nav-btn.active { color: var(--text); }
+
+.nav-btn.active::after {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 16px; right: 16px;
+  height: 2px;
+  background: var(--red);
+  border-radius: 2px 2px 0 0;
+}
+
+/* SECTIONS */
+.section { display: none; padding-bottom: 80px; }
+.section.active { display: block; }
+
+/* OVERVIEW TABLE */
+.overview-table {
+  margin: 16px;
+}
+
+.table-header {
+  display: grid;
+  grid-template-columns: 48px 1fr 80px 60px;
+  gap: 8px;
+  padding: 10px 14px;
+  background: var(--surface3);
+  border-radius: 10px 10px 0 0;
+  border: 1px solid var(--border);
+  border-bottom: none;
+}
+
+.table-header span {
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  font-family: 'JetBrains Mono', monospace;
+}
+
+.table-row {
+  display: grid;
+  grid-template-columns: 48px 1fr 80px 60px;
+  gap: 8px;
+  padding: 11px 14px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-bottom: none;
+  transition: background 0.15s;
+  cursor: pointer;
+}
+
+.table-row:last-child {
+  border-radius: 0 0 10px 10px;
+  border-bottom: 1px solid var(--border);
+}
+
+.table-row:hover { background: var(--surface2); }
+
+.q-num {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 13px;
+  color: var(--text-soft);
+}
+
+.q-type {
+  font-size: 12px;
+  color: var(--text);
+  line-height: 1.4;
+}
+
+.q-type small {
+  display: block;
+  font-size: 11px;
+  color: var(--text-muted);
+  margin-top: 1px;
+}
+
+.q-cat {
+  display: flex;
+  align-items: flex-start;
+}
+
+.cat-badge {
+  font-size: 10px;
+  padding: 3px 7px;
+  border-radius: 20px;
+  white-space: nowrap;
+  font-weight: 500;
+}
+
+.cat-1 { background: rgba(224,92,106,0.15); color: var(--red); }
+.cat-2 { background: rgba(212,147,58,0.15); color: var(--amber); }
+.cat-3 { background: rgba(58,173,168,0.15); color: var(--teal); }
+.cat-4 { background: rgba(91,141,217,0.15); color: var(--blue); }
+.cat-5 { background: rgba(90,168,122,0.15); color: var(--green); }
+.cat-6 { background: rgba(155,114,212,0.15); color: var(--purple); }
+
+.q-score {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px;
+  color: var(--red);
+  text-align: right;
+}
+
+/* ROOT CAUSE SUMMARY */
+.root-cards {
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.root-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  overflow: hidden;
+}
+
+.root-card-header {
+  padding: 16px 18px 12px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border-bottom: 1px solid var(--border);
+}
+
+.root-num {
+  width: 32px; height: 32px;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 13px;
+  font-weight: 500;
+  flex-shrink: 0;
+}
+
+.root-card-body {
+  padding: 14px 18px 16px;
+}
+
+.root-title {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text);
+  flex: 1;
+  line-height: 1.4;
+}
+
+.root-subtitle {
+  font-size: 11px;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+.root-desc {
+  font-size: 13px;
+  color: var(--text-soft);
+  line-height: 1.7;
+  margin-bottom: 12px;
+}
+
+.q-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.q-pill {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  padding: 3px 9px;
+  border-radius: 20px;
+  background: var(--surface3);
+  color: var(--text-soft);
+  border: 1px solid var(--border);
+}
+
+/* DETAIL SECTIONS */
+.detail-section {
+  margin: 16px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  overflow: hidden;
+  margin-bottom: 12px;
+}
+
+.detail-header {
+  padding: 18px 20px 14px;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.detail-icon {
+  width: 36px; height: 36px;
+  border-radius: 10px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 16px;
+  flex-shrink: 0;
+}
+
+.detail-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 16px;
+  color: var(--text);
+  line-height: 1.3;
+}
+
+.detail-subtitle {
+  font-size: 11px;
+  color: var(--text-muted);
+  margin-top: 3px;
+}
+
+.detail-body { padding: 16px 20px 20px; }
+
+/* QUESTION BLOCK */
+.q-block {
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 14px 16px;
+  margin-bottom: 16px;
+}
+
+.q-block:last-child { margin-bottom: 0; }
+
+.q-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 8px;
+}
+
+.q-sentence {
+  font-size: 13px;
+  color: var(--text-soft);
+  line-height: 1.65;
+  margin-bottom: 10px;
+  font-style: italic;
+}
+
+.ans-row {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 12px;
+  flex-wrap: wrap;
+}
+
+.ans-tag {
+  font-size: 12px;
+  padding: 4px 10px;
+  border-radius: 6px;
+  font-family: 'JetBrains Mono', monospace;
+}
+
+.ans-wrong { background: var(--red-soft); color: var(--red); border: 1px solid rgba(224,92,106,0.2); }
+.ans-right { background: var(--green-soft); color: var(--green); border: 1px solid rgba(90,168,122,0.2); }
+
+.error-tag {
+  font-size: 11px;
+  padding: 3px 9px;
+  border-radius: 20px;
+  background: var(--amber-soft);
+  color: var(--amber);
+  border: 1px solid rgba(212,147,58,0.2);
+  display: inline-block;
+  margin-bottom: 10px;
+}
+
+/* KNOWLEDGE BOX */
+.know-box {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 14px 16px;
+  margin-top: 12px;
+}
+
+.know-title {
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--teal);
+  font-family: 'JetBrains Mono', monospace;
+  margin-bottom: 10px;
+}
+
+.know-text {
+  font-size: 13px;
+  color: var(--text-soft);
+  line-height: 1.7;
+}
+
+/* COMPARE TABLE */
+.ctable {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 10px;
+  font-size: 12.5px;
+}
+
+.ctable th {
+  padding: 8px 10px;
+  background: var(--surface3);
+  color: var(--text-muted);
+  font-weight: 500;
+  text-align: left;
+  font-size: 11px;
+}
+
+.ctable th:first-child { border-radius: 6px 0 0 0; }
+.ctable th:last-child { border-radius: 0 6px 0 0; }
+
+.ctable td {
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--border);
+  color: var(--text-soft);
+  vertical-align: top;
+  line-height: 1.55;
+}
+
+.ctable tr:last-child td { border-bottom: none; }
+
+.ctable .hl { color: var(--teal); font-weight: 500; }
+.ctable .warn { color: var(--amber); }
+.ctable code {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  background: var(--surface3);
+  padding: 1px 5px;
+  border-radius: 3px;
+  color: var(--text);
+}
+
+/* RULE BOX */
+.rule-box {
+  background: var(--surface3);
+  border-left: 3px solid var(--teal);
+  border-radius: 0 8px 8px 0;
+  padding: 12px 14px;
+  margin: 10px 0;
+  font-size: 13px;
+  color: var(--text-soft);
+  line-height: 1.65;
+}
+
+.rule-box strong { color: var(--teal); }
+
+.wrong-right {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 10px 0;
+}
+
+.wr-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-size: 13px;
+  font-family: 'JetBrains Mono', monospace;
+}
+
+.wr-icon { flex-shrink: 0; margin-top: 1px; }
+.wr-text-wrong { color: var(--red); text-decoration: line-through; }
+.wr-text-right { color: var(--green); }
+
+/* CHECKLIST FLOW */
+.flow-steps {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  margin: 10px 0;
+}
+
+.flow-step {
+  display: flex;
+  gap: 12px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--border);
+  align-items: flex-start;
+}
+
+.flow-step:last-child { border-bottom: none; }
+
+.flow-num {
+  width: 22px; height: 22px;
+  border-radius: 50%;
+  background: var(--surface3);
+  border: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  color: var(--text-muted);
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.flow-text {
+  font-size: 13px;
+  color: var(--text-soft);
+  line-height: 1.65;
+}
+
+.flow-text strong { color: var(--text); }
+
+/* PRIORITY ACTION */
+.action-cards {
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.action-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  overflow: hidden;
+}
+
+.action-header {
+  padding: 14px 18px 12px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border-bottom: 1px solid var(--border);
+}
+
+.action-priority {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  font-weight: 500;
+  padding: 4px 9px;
+  border-radius: 20px;
+  flex-shrink: 0;
+}
+
+.p1 { background: rgba(224,92,106,0.15); color: var(--red); }
+.p2 { background: rgba(212,147,58,0.15); color: var(--amber); }
+.p3 { background: rgba(58,173,168,0.15); color: var(--teal); }
+.p4 { background: rgba(91,141,217,0.15); color: var(--blue); }
+.p5 { background: rgba(90,168,122,0.15); color: var(--green); }
+.p6 { background: rgba(155,114,212,0.15); color: var(--purple); }
+
+.action-title {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text);
+  flex: 1;
+}
+
+.action-body {
+  padding: 14px 18px 16px;
+}
+
+.action-why {
+  font-size: 12px;
+  color: var(--text-muted);
+  margin-bottom: 12px;
+  font-style: italic;
+  line-height: 1.6;
+}
+
+.action-steps {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.action-step {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+}
+
+.step-dot {
+  width: 5px; height: 5px;
+  border-radius: 50%;
+  background: var(--text-muted);
+  margin-top: 8px;
+  flex-shrink: 0;
+}
+
+.step-text {
+  font-size: 13px;
+  color: var(--text-soft);
+  line-height: 1.65;
+}
+
+.step-text strong { color: var(--text); }
+
+/* SECTION LABEL */
+.section-label {
+  padding: 20px 16px 6px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+/* SUMMARY FOOTER */
+.summary-footer {
+  margin: 16px;
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 20px;
+}
+
+.summary-footer h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 16px;
+  color: var(--amber);
+  margin-bottom: 12px;
+}
+
+.summary-footer p {
+  font-size: 13px;
+  color: var(--text-soft);
+  line-height: 1.75;
+}
+
+/* ANIMATIONS */
+.section.active .detail-section,
+.section.active .root-card,
+.section.active .action-card {
+  animation: fadeUp 0.25s ease both;
+}
+
+.section.active .detail-section:nth-child(2),
+.section.active .root-card:nth-child(2),
+.section.active .action-card:nth-child(2) { animation-delay: 0.04s; }
+.section.active .detail-section:nth-child(3),
+.section.active .root-card:nth-child(3),
+.section.active .action-card:nth-child(3) { animation-delay: 0.08s; }
+.section.active .detail-section:nth-child(4),
+.section.active .root-card:nth-child(4),
+.section.active .action-card:nth-child(4) { animation-delay: 0.12s; }
+.section.active .detail-section:nth-child(5),
+.section.active .action-card:nth-child(5) { animation-delay: 0.16s; }
+.section.active .detail-section:nth-child(6),
+.section.active .action-card:nth-child(6) { animation-delay: 0.20s; }
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.collapsible-btn {
+  width: 100%;
+  background: none;
+  border: none;
+  cursor: pointer;
+  text-align: left;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.collapse-icon {
+  font-size: 16px;
+  color: var(--text-muted);
+  transition: transform 0.2s;
+  flex-shrink: 0;
+}
+
+.collapse-icon.open { transform: rotate(180deg); }
+
+.collapsible-content {
+  display: none;
+  padding-top: 14px;
+}
+
+.collapsible-content.open { display: block; }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="hero-eyebrow">七下英语 · 期中考试</div>
+  <h1>错题深度<br>分析报告</h1>
+  <p class="hero-meta">2025–2026学年第二学期 · 初一九班</p>
+  <div class="hero-stats">
+    <div class="hero-stat">
+      <span class="hero-stat-num red">15</span>
+      <span class="hero-stat-label">错题数</span>
+    </div>
+    <div class="hero-stat">
+      <span class="hero-stat-num amber">6</span>
+      <span class="hero-stat-label">错误类别</span>
+    </div>
+    <div class="hero-stat">
+      <span class="hero-stat-num green">2</span>
+      <span class="hero-stat-label">核心根因</span>
+    </div>
+  </div>
+</div>
+
+<nav class="nav">
+  <button class="nav-btn active" onclick="showSection('overview')">错题总览</button>
+  <button class="nav-btn" onclick="showSection('analysis')">深度分析</button>
+  <button class="nav-btn" onclick="showSection('actions')">强化方案</button>
+</nav>
+
+<!-- ==================== OVERVIEW ==================== -->
+<div id="overview" class="section active">
+
+  <div class="section-label">所有错题 · 按类别分组</div>
+
+  <div class="overview-table">
+    <div class="table-header">
+      <span>题号</span>
+      <span>错误描述</span>
+      <span>类别</span>
+      <span style="text-align:right">扣分</span>
+    </div>
+
+    <div class="table-row" onclick="showSection('analysis'); scrollToDetail('cat1')">
+      <div class="q-num">22</div>
+      <div class="q-type">时态辨析<small>现在进行时 vs 一般现在时</small></div>
+      <div class="q-cat"><span class="cat-badge cat-1">非谓语</span></div>
+      <div class="q-score">-1</div>
+    </div>
+    <div class="table-row" onclick="showSection('analysis'); scrollToDetail('cat1')">
+      <div class="q-num">24</div>
+      <div class="q-type">句型结构<small>祈使句 vs 分词状语</small></div>
+      <div class="q-cat"><span class="cat-badge cat-1">非谓语</span></div>
+      <div class="q-score">-1</div>
+    </div>
+    <div class="table-row" onclick="showSection('analysis'); scrollToDetail('cat1')">
+      <div class="q-num">34</div>
+      <div class="q-type">非谓语动词<small>forget to do vs forget doing</small></div>
+      <div class="q-cat"><span class="cat-badge cat-1">非谓语</span></div>
+      <div class="q-score">-1</div>
+    </div>
+    <div class="table-row" onclick="showSection('analysis'); scrollToDetail('cat2')">
+      <div class="q-num">84</div>
+      <div class="q-type">状语从句<small>As vs Although</small></div>
+      <div class="q-cat"><span class="cat-badge cat-2">从句</span></div>
+      <div class="q-score">-1</div>
+    </div>
+    <div class="table-row" onclick="showSection('analysis'); scrollToDetail('cat3')">
+      <div class="q-num">25</div>
+      <div class="q-type">冠词用法<small>节日前定冠词the</small></div>
+      <div class="q-cat"><span class="cat-badge cat-3">冠词</span></div>
+      <div class="q-score">-1</div>
+    </div>
+    <div class="table-row" onclick="showSection('analysis'); scrollToDetail('cat3')">
+      <div class="q-num">75</div>
+      <div class="q-type">固定搭配<small>either...or未识别</small></div>
+      <div class="q-cat"><span class="cat-badge cat-3">冠词</span></div>
+      <div class="q-score">-1</div>
+    </div>
+    <div class="table-row" onclick="showSection('analysis'); scrollToDetail('cat4')">
+      <div class="q-num">47</div>
+      <div class="q-type">词组辨析<small>stand for引申义不熟</small></div>
+      <div class="q-cat"><span class="cat-badge cat-4">词义</span></div>
+      <div class="q-score">-1</div>
+    </div>
+    <div class="table-row" onclick="showSection('analysis'); scrollToDetail('cat4')">
+      <div class="q-num">50</div>
+      <div class="q-type">语境词义<small>hope vs future逻辑判断</small></div>
+      <div class="q-cat"><span class="cat-badge cat-4">词义</span></div>
+      <div class="q-score">-1</div>
+    </div>
+    <div class="table-row" onclick="showSection('analysis'); scrollToDetail('cat4')">
+      <div class="q-num">55</div>
+      <div class="q-type">词义猜测<small>panicked未用语境推断</small></div>
+      <div class="q-cat"><span class="cat-badge cat-4">词义</span></div>
+      <div class="q-score">-2</div>
+    </div>
+    <div class="table-row" onclick="showSection('analysis'); scrollToDetail('cat5')">
+      <div class="q-num">74</div>
+      <div class="q-type">主谓一致<small>anyone → overlooks漏s</small></div>
+      <div class="q-cat"><span class="cat-badge cat-5">词形</span></div>
+      <div class="q-score">-1</div>
+    </div>
+    <div class="table-row" onclick="showSection('analysis'); scrollToDetail('cat5')">
+      <div class="q-num">78</div>
+      <div class="q-type">拼写错误<small>convenient拼成convinient</small></div>
+      <div class="q-cat"><span class="cat-badge cat-5">词形</span></div>
+      <div class="q-score">-1</div>
+    </div>
+    <div class="table-row" onclick="showSection('analysis'); scrollToDetail('cat6')">
+      <div class="q-num">69</div>
+      <div class="q-type">审题不准<small>答非所问，找到信息但层次错</small></div>
+      <div class="q-cat"><span class="cat-badge cat-6">答题</span></div>
+      <div class="q-score">-2</div>
+    </div>
+    <div class="table-row" onclick="showSection('analysis'); scrollToDetail('cat6')">
+      <div class="q-num">71</div>
+      <div class="q-type">答题规范<small>语言组织混乱，拼写失误</small></div>
+      <div class="q-cat"><span class="cat-badge cat-6">答题</span></div>
+      <div class="q-score">-0.5</div>
+    </div>
+    <div class="table-row" onclick="showSection('analysis'); scrollToDetail('cat6')">
+      <div class="q-num">98</div>
+      <div class="q-type">课文记忆<small>at vs along，差一个词</small></div>
+      <div class="q-cat"><span class="cat-badge cat-6">答题</span></div>
+      <div class="q-score">-1</div>
+    </div>
+    <div class="table-row" onclick="showSection('analysis'); scrollToDetail('cat6')">
+      <div class="q-num">作文</div>
+      <div class="q-type">语法错误<small>must to / in a part of</small></div>
+      <div class="q-cat"><span class="cat-badge cat-6">答题</span></div>
+      <div class="q-score">-2</div>
+    </div>
+  </div>
+
+  <div class="section-label">两个核心根因</div>
+
+  <div class="root-cards">
+    <div class="root-card">
+      <div class="root-card-header">
+        <div class="root-num" style="background:var(--red-soft);color:var(--red)">1</div>
+        <div>
+          <div class="root-title">规则模糊，无法精确判断</div>
+          <div class="root-subtitle">知道大概，但在相似结构间摇摆</div>
+        </div>
+      </div>
+      <div class="root-card-body">
+        <div class="root-desc">非谓语动词、状语从句连接词——有模糊印象，但没有清晰的判断流程。遇到题目时凭感觉而非逻辑推导，导致在相似选项之间摇摆。</div>
+        <div class="q-pills">
+          <span class="q-pill">Q22</span>
+          <span class="q-pill">Q24</span>
+          <span class="q-pill">Q34</span>
+          <span class="q-pill">Q84</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="root-card">
+      <div class="root-card-header">
+        <div class="root-num" style="background:var(--amber-soft);color:var(--amber)">2</div>
+        <div>
+          <div class="root-title">选完不验证，做完即交</div>
+          <div class="root-subtitle">代入检验缺失，逻辑明显不通也未发现</div>
+        </div>
+      </div>
+      <div class="root-card-body">
+        <div class="root-desc">47题asked for代入句子语义明显不通；50题hope和present不对称；74题漏掉s；75题没看到or——这些错误如果做完代入读一遍，大概率能自己发现。</div>
+        <div class="q-pills">
+          <span class="q-pill">Q47</span>
+          <span class="q-pill">Q50</span>
+          <span class="q-pill">Q74</span>
+          <span class="q-pill">Q75</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- ==================== ANALYSIS ==================== -->
+<div id="analysis" class="section">
+
+  <!-- CAT 1 -->
+  <div class="section-label" id="cat1">第一类 · 非谓语动词</div>
+
+  <div class="detail-section">
+    <div class="detail-header">
+      <div class="detail-icon" style="background:var(--red-soft)">📌</div>
+      <div>
+        <div class="detail-title">Q22 · 时态辨析</div>
+        <div class="detail-subtitle">these days → 现在进行时信号词</div>
+      </div>
+    </div>
+    <div class="detail-body">
+      <div class="q-block">
+        <div class="q-label">题目</div>
+        <div class="q-sentence">My brother _____ basketball these days, but I _____ why he practices so often.</div>
+        <div class="ans-row">
+          <span class="ans-tag ans-wrong">他答 D: practices; don't understand</span>
+          <span class="ans-tag ans-right">正确 A: is practicing; don't understand</span>
+        </div>
+        <div class="error-tag">漏看时间信号词</div>
+        <div class="know-box">
+          <div class="know-title">时间信号词 → 时态对照表</div>
+          <table class="ctable">
+            <tr><th>时态</th><th>信号词</th></tr>
+            <tr><td>一般现在时</td><td><code>always</code> <code>usually</code> <code>often</code> <code>every day</code></td></tr>
+            <tr><td class="hl">现在进行时</td><td><code>now</code> <code>these days</code> <code>at present</code> <code>look!</code></td></tr>
+          </table>
+          <div class="rule-box" style="margin-top:10px">
+            <strong>状态动词永远不用进行时：</strong><br>
+            感知类：see, hear, smell, taste<br>
+            心理类：know, understand, believe, like, love, want, need<br>
+            存在类：have（拥有）, belong, contain
+          </div>
+          <div class="flow-steps">
+            <div class="flow-step">
+              <div class="flow-num">1</div>
+              <div class="flow-text"><strong>找信号词</strong>："these days" → 现在进行时</div>
+            </div>
+            <div class="flow-step">
+              <div class="flow-num">2</div>
+              <div class="flow-text"><strong>查动词性质</strong>："understand" 是状态动词 → 不用进行时</div>
+            </div>
+            <div class="flow-step">
+              <div class="flow-num">3</div>
+              <div class="flow-text"><strong>分别填入</strong>：is practicing; don't understand</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="q-block">
+        <div class="q-label">Q24 · 句型结构</div>
+        <div class="q-sentence">_____ hard every day, _____ you will make great progress.</div>
+        <div class="ans-row">
+          <span class="ans-tag ans-wrong">他答 B: Studying; and</span>
+          <span class="ans-tag ans-right">正确 A: Study; and</span>
+        </div>
+        <div class="error-tag">混淆祈使句与分词结构</div>
+        <div class="know-box">
+          <div class="know-title">两个结构的核心区别</div>
+          <table class="ctable">
+            <tr><th>结构</th><th>形式</th><th>有无and</th><th>例句</th></tr>
+            <tr><td class="hl">祈使句+and</td><td>动词原形</td><td class="hl">有and</td><td>Study hard, and you'll succeed.</td></tr>
+            <tr><td>分词作状语</td><td>doing</td><td class="warn">无and</td><td>Studying hard, he succeeded.</td></tr>
+          </table>
+          <div class="rule-box" style="margin-top:10px">
+            看到 <strong>and</strong> → 用<strong>动词原形</strong>（祈使句）<br>
+            看到 <strong>or</strong> → 同样用动词原形，但结果是负面的<br>
+            <span style="color:var(--text-muted);font-size:12px">Hurry up, or you'll be late.</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="q-block">
+        <div class="q-label">Q34 · 非谓语动词</div>
+        <div class="q-sentence">They never forgot _____ ready for the possible fight.</div>
+        <div class="ans-row">
+          <span class="ans-tag ans-wrong">他答 C: getting</span>
+          <span class="ans-tag ans-right">正确 B: to get</span>
+        </div>
+        <div class="error-tag">forget to do / doing 混淆</div>
+        <div class="know-box">
+          <div class="know-title">接两种形式但意思不同的动词（最高频考点）</div>
+          <table class="ctable">
+            <tr><th>动词</th><th>+ to do（未做）</th><th>+ doing（已做）</th></tr>
+            <tr><td class="hl">forget</td><td>忘记去做</td><td>忘记做过</td></tr>
+            <tr><td class="hl">remember</td><td>记得去做</td><td>记得做过</td></tr>
+            <tr><td class="hl">stop</td><td>停下来去做另一件事</td><td>停止正在做</td></tr>
+            <tr><td class="hl">try</td><td>努力尝试去做</td><td>试着做看效果</td></tr>
+          </table>
+          <div class="rule-box" style="margin-top:10px">
+            <strong>判断技巧：</strong>这件事做了没有？<br>
+            没做 → to do &nbsp;|&nbsp; 已经做了 → doing<br>
+            <span style="color:var(--text-muted);font-size:12px">士兵们"从未忘记做好准备"，准备还没完成 → forget to get ready</span>
+          </div>
+          <div class="know-title" style="margin-top:14px">只接doing的常用动词</div>
+          <div class="know-text">finish, enjoy, mind, <strong style="color:var(--teal)">keep</strong>, practice, suggest, avoid, consider, give up, can't help</div>
+          <div class="know-title" style="margin-top:10px">只接to do的常用动词</div>
+          <div class="know-text">want, hope, wish, decide, plan, agree, refuse, manage, fail, learn, seem, need</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CAT 2 -->
+  <div class="section-label" id="cat2">第二类 · 状语从句连接词</div>
+
+  <div class="detail-section">
+    <div class="detail-header">
+      <div class="detail-icon" style="background:var(--amber-soft)">🔀</div>
+      <div>
+        <div class="detail-title">Q84 · As vs Although</div>
+        <div class="detail-subtitle">逻辑关系判断先于连接词选择</div>
+      </div>
+    </div>
+    <div class="detail-body">
+      <div class="q-block">
+        <div class="q-label">题目</div>
+        <div class="q-sentence">_____ the path was rough, every step brought them closer to the beauty of the wild.</div>
+        <div class="ans-row">
+          <span class="ans-tag ans-wrong">他答：As</span>
+          <span class="ans-tag ans-right">正确：Although</span>
+        </div>
+        <div class="error-tag">As多义性形成干扰，逻辑关系判断失误</div>
+        <div class="know-box">
+          <div class="know-title">As的四种用法（最易混淆的连接词）</div>
+          <table class="ctable">
+            <tr><th>用法</th><th>例句</th></tr>
+            <tr><td>原因（因为）</td><td>As it was raining, we stayed home.</td></tr>
+            <tr><td>时间（随着/当）</td><td>As time goes by, things improve.</td></tr>
+            <tr><td>方式（像...那样）</td><td>Do as I say.</td></tr>
+            <tr><td>比较</td><td>He is as tall as his father.</td></tr>
+          </table>
+          <div class="know-title" style="margin-top:14px">Although/Though → 只有一种用法：让步</div>
+          <div class="rule-box">
+            <strong>让步关系的识别信号：</strong><br>
+            前半句是负面条件，后半句是正面结果，产生意外对比<br>
+            <span style="color:var(--text-muted);font-size:12px">路很崎岖（负面）→ 但越来越接近美景（正面）= 让步</span>
+          </div>
+          <div class="wrong-right">
+            <div class="wr-row">
+              <span class="wr-icon">❌</span>
+              <span class="wr-text-wrong">Although it was cold, but we went out.</span>
+            </div>
+            <div class="wr-row">
+              <span class="wr-icon">✅</span>
+              <span class="wr-text-right">Although it was cold, we went out.</span>
+            </div>
+            <div class="wr-row">
+              <span class="wr-icon">✅</span>
+              <span class="wr-text-right">It was cold, but we went out.</span>
+            </div>
+          </div>
+          <div class="know-title" style="margin-top:14px">两步判断流程</div>
+          <div class="flow-steps">
+            <div class="flow-step">
+              <div class="flow-num">1</div>
+              <div class="flow-text"><strong>去掉连接词，读两个分句</strong>，判断逻辑关系：因果/时间/让步/条件？</div>
+            </div>
+            <div class="flow-step">
+              <div class="flow-num">2</div>
+              <div class="flow-text"><strong>代入验证</strong>：把选项填入读一遍，逻辑通顺即选</div>
+            </div>
+          </div>
+          <div class="know-title" style="margin-top:14px">状语从句连接词对照表</div>
+          <table class="ctable">
+            <tr><th>逻辑关系</th><th>连接词</th></tr>
+            <tr><td class="hl">让步</td><td>although, though, even though</td></tr>
+            <tr><td>原因</td><td>because, since, as</td></tr>
+            <tr><td>时间·同步</td><td>as, while, when</td></tr>
+            <tr><td>时间·先后</td><td>before, after, until</td></tr>
+            <tr><td>条件</td><td>if, unless</td></tr>
+            <tr><td>结果</td><td>so...that, such...that</td></tr>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CAT 3 -->
+  <div class="section-label" id="cat3">第三类 · 冠词与固定搭配</div>
+
+  <div class="detail-section">
+    <div class="detail-header">
+      <div class="detail-icon" style="background:var(--teal-soft)">📎</div>
+      <div>
+        <div class="detail-title">Q25 · Q75 · 冠词与配对搭配</div>
+        <div class="detail-subtitle">the的特指逻辑 + either...or识别</div>
+      </div>
+    </div>
+    <div class="detail-body">
+      <div class="q-block">
+        <div class="q-label">Q25 · 冠词</div>
+        <div class="q-sentence">She is a symbol of _____ Mid-Autumn Festival.</div>
+        <div class="ans-row">
+          <span class="ans-tag ans-wrong">他答：/（不填）</span>
+          <span class="ans-tag ans-right">正确：the</span>
+        </div>
+        <div class="error-tag">节日前冠词规则不清晰</div>
+        <div class="know-box">
+          <div class="know-title">定冠词 the 的核心规则</div>
+          <table class="ctable">
+            <tr><th>情况</th><th>用法</th><th>例</th></tr>
+            <tr><td>特指、双方都知道</td><td class="hl">加 the</td><td>a symbol of the Festival</td></tr>
+            <tr><td>世界唯一</td><td class="hl">加 the</td><td>the sun, the moon</td></tr>
+            <tr><td>最高级/序数词前</td><td class="hl">加 the</td><td>the best, the first</td></tr>
+            <tr><td class="warn">乐器前</td><td class="hl">加 the</td><td>play the piano</td></tr>
+            <tr><td class="warn">球类运动前</td><td class="warn">不加</td><td>play basketball</td></tr>
+            <tr><td class="warn">三餐前</td><td class="warn">不加</td><td>have breakfast</td></tr>
+          </table>
+        </div>
+      </div>
+
+      <div class="q-block">
+        <div class="q-label">Q75 · 固定搭配</div>
+        <div class="q-sentence">We should _____ take good care of them or leave them in peace.</div>
+        <div class="ans-row">
+          <span class="ans-tag ans-wrong">他答：essentially</span>
+          <span class="ans-tag ans-right">正确：either</span>
+        </div>
+        <div class="error-tag">没看到or，未识别either...or搭配</div>
+        <div class="know-box">
+          <div class="know-title">关联连词配对表（必须成对出现）</div>
+          <table class="ctable">
+            <tr><th>配对</th><th>含义</th><th>例句</th></tr>
+            <tr><td class="hl">either...or</td><td>要么...要么</td><td>Either come or call.</td></tr>
+            <tr><td class="hl">neither...nor</td><td>既不...也不</td><td>He neither smokes nor drinks.</td></tr>
+            <tr><td class="hl">both...and</td><td>两者都</td><td>Both he and she are here.</td></tr>
+            <tr><td class="hl">not only...but also</td><td>不仅...而且</td><td>Not only sings but also dances.</td></tr>
+          </table>
+          <div class="rule-box" style="margin-top:10px">
+            <strong>审题关键：</strong>看到 <strong>or / nor / but also</strong>，立刻往前找配对词<br>
+            or → either &nbsp;|&nbsp; nor → neither &nbsp;|&nbsp; but also → not only
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CAT 4 -->
+  <div class="section-label" id="cat4">第四类 · 词义辨析与语境理解</div>
+
+  <div class="detail-section">
+    <div class="detail-header">
+      <div class="detail-icon" style="background:var(--blue-soft)">💡</div>
+      <div>
+        <div class="detail-title">Q47 · Q50 · Q55 · 词义与语境</div>
+        <div class="detail-subtitle">代入验证 + 语境推断法</div>
+      </div>
+    </div>
+    <div class="detail-body">
+      <div class="q-block">
+        <div class="q-label">Q47 · 词组辨析</div>
+        <div class="q-sentence">His name _____ the good qualities he showed to others all his life.</div>
+        <div class="ans-row">
+          <span class="ans-tag ans-wrong">他答 D: asked for</span>
+          <span class="ans-tag ans-right">正确 B: stood for</span>
+        </div>
+        <div class="error-tag">不熟悉stand for引申义 + 未做代入验证</div>
+        <div class="know-box">
+          <div class="know-title">stand for 的两层含义</div>
+          <div class="know-text" style="margin-bottom:10px">
+            <strong style="color:var(--teal)">字面义：</strong>代表（符号/缩写）→ UN stands for United Nations.<br>
+            <strong style="color:var(--teal)">引申义：</strong>象征、代表某种品质或价值观
+          </div>
+          <div class="know-title">常用动词+介词搭配</div>
+          <table class="ctable">
+            <tr><th>词组</th><th>含义</th></tr>
+            <tr><td><code>stand for</code></td><td>代表、象征</td></tr>
+            <tr><td><code>look for</code></td><td>寻找</td></tr>
+            <tr><td><code>wait for</code></td><td>等待</td></tr>
+            <tr><td><code>ask for</code></td><td>请求、要求</td></tr>
+            <tr><td><code>care for</code></td><td>照顾、喜欢</td></tr>
+            <tr><td><code>call for</code></td><td>需要、呼吁</td></tr>
+            <tr><td><code>look forward to</code></td><td>期待</td></tr>
+          </table>
+        </div>
+      </div>
+
+      <div class="q-block">
+        <div class="q-label">Q50 · 语境逻辑</div>
+        <div class="q-sentence">It connects the present with the _____, carrying parents' endless warmth.</div>
+        <div class="ans-row">
+          <span class="ans-tag ans-wrong">他答 C: hope</span>
+          <span class="ans-tag ans-right">正确 B: future</span>
+        </div>
+        <div class="error-tag">未分析句子逻辑结构</div>
+        <div class="know-box">
+          <div class="know-title">逻辑分析</div>
+          <div class="know-text">
+            "connect <strong style="color:var(--teal)">the present</strong> with ___"<br>
+            present = 现在（时间维度）<br>
+            与present对称的应该是 <strong style="color:var(--teal)">future</strong>（未来，时间维度）<br>
+            hope = 抽象情感，不是时间概念，不能与present形成对称
+          </div>
+        </div>
+      </div>
+
+      <div class="q-block">
+        <div class="q-label">Q55 · 词义猜测</div>
+        <div class="q-sentence">"What is the word for 'arm'?" I <u>panicked</u>. Had I already reached the boundaries of my knowledge?</div>
+        <div class="ans-row">
+          <span class="ans-tag ans-wrong">他答 D: felt calm</span>
+          <span class="ans-tag ans-right">正确 C: felt afraid</span>
+        </div>
+        <div class="error-tag">未用语境推断，直接猜测</div>
+        <div class="know-box">
+          <div class="know-title">语境推断法（不认识单词也能做对）</div>
+          <div class="flow-steps">
+            <div class="flow-step">
+              <div class="flow-num">1</div>
+              <div class="flow-text">读生词所在句子：孩子问了她答不出来的问题</div>
+            </div>
+            <div class="flow-step">
+              <div class="flow-num">2</div>
+              <div class="flow-text">往后看：她质疑自己是否到了知识边界 → <strong>焦虑/压力信号</strong></div>
+            </div>
+            <div class="flow-step">
+              <div class="flow-num">3</div>
+              <div class="flow-text">判断情感倾向：<strong>消极（负面情绪）</strong></div>
+            </div>
+            <div class="flow-step">
+              <div class="flow-num">4</div>
+              <div class="flow-text">排除：happy（积极）❌ excited（积极）❌ calm（平静）❌ → 只剩 <strong>afraid</strong> ✅</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CAT 5 -->
+  <div class="section-label" id="cat5">第五类 · 主谓一致与词形变化</div>
+
+  <div class="detail-section">
+    <div class="detail-header">
+      <div class="detail-icon" style="background:var(--green-soft)">✏️</div>
+      <div>
+        <div class="detail-title">Q74 · Q78 · 词形与拼写</div>
+        <div class="detail-subtitle">做完必须检查，不该丢的分</div>
+      </div>
+    </div>
+    <div class="detail-body">
+      <div class="q-block">
+        <div class="q-label">Q74 · 主谓一致</div>
+        <div class="q-sentence">Anyone who loves nature never _____ (overlook) the importance of animals.</div>
+        <div class="ans-row">
+          <span class="ans-tag ans-wrong">他答：overlook</span>
+          <span class="ans-tag ans-right">正确：overlooks</span>
+        </div>
+        <div class="error-tag">Anyone是第三人称单数，漏加s</div>
+        <div class="know-box">
+          <div class="know-title">第三人称单数主语（全部动词加s）</div>
+          <div class="know-text" style="margin-bottom:10px">
+            <strong style="color:var(--amber)">不定代词（全部视为单数）：</strong><br>
+            everyone, somebody, anyone, nobody, each, every+名词
+          </div>
+          <div class="know-title">动词变化规则</div>
+          <table class="ctable">
+            <tr><th>情况</th><th>规则</th><th>例</th></tr>
+            <tr><td>一般情况</td><td>直接加s</td><td>overlook → overlooks</td></tr>
+            <tr><td>s/x/ch/sh/o结尾</td><td>加es</td><td>teach → teaches</td></tr>
+            <tr><td>辅音+y结尾</td><td>改y为i加es</td><td>study → studies</td></tr>
+            <tr><td class="warn">特殊</td><td class="warn">have→has</td><td></td></tr>
+          </table>
+        </div>
+      </div>
+
+      <div class="q-block">
+        <div class="q-label">Q78 · 拼写</div>
+        <div class="q-sentence">It is much more _____ (convenience) for us to travel by shared bike.</div>
+        <div class="ans-row">
+          <span class="ans-tag ans-wrong">他答：convinient</span>
+          <span class="ans-tag ans-right">正确：convenient</span>
+        </div>
+        <div class="error-tag">e和i顺序写反</div>
+        <div class="know-box">
+          <div class="know-title">记忆方法：con-<span style="color:var(--teal)">ve</span>-ni-ent</div>
+          <div class="know-text" style="margin-bottom:10px">词根 veni = 来（come），convenient = 方便到来的</div>
+          <div class="know-title">名词→形容词词缀规律</div>
+          <table class="ctable">
+            <tr><th>名词（-ence/-ance）</th><th>形容词（-ent/-ant）</th></tr>
+            <tr><td>convenience</td><td class="hl">convenient</td></tr>
+            <tr><td>importance</td><td>important</td></tr>
+            <tr><td>confidence</td><td>confident</td></tr>
+            <tr><td>difference</td><td>different</td></tr>
+            <tr><td>independence</td><td>independent</td></tr>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CAT 6 -->
+  <div class="section-label" id="cat6">第六类 · 答题规范与记忆精度</div>
+
+  <div class="detail-section">
+    <div class="detail-header">
+      <div class="detail-icon" style="background:var(--purple-soft)">📝</div>
+      <div>
+        <div class="detail-title">Q69 · Q71 · Q98 · 作文</div>
+        <div class="detail-subtitle">审题精准度 + 课文记忆精度</div>
+      </div>
+    </div>
+    <div class="detail-body">
+      <div class="q-block">
+        <div class="q-label">Q69 · 答非所问 (-2分)</div>
+        <div class="q-sentence">What's the word "emoji" made up of?</div>
+        <div class="ans-row">
+          <span class="ans-tag ans-wrong">他答："E" means "picture" and "moji" means "character".</span>
+        </div>
+        <div class="ans-row">
+          <span class="ans-tag ans-right">应答：It is made up of two Japanese words, "e" and "moji".</span>
+        </div>
+        <div class="error-tag">找到相关信息但提取了错误的层次</div>
+        <div class="know-box">
+          <div class="know-title">疑问词 → 答案核心对照</div>
+          <table class="ctable">
+            <tr><th>疑问词</th><th>答案核心</th></tr>
+            <tr><td><code>What...made up of</code></td><td class="hl">由什么构成（成分）</td></tr>
+            <tr><td><code>Who</code></td><td>人名/身份</td></tr>
+            <tr><td><code>When</code></td><td>时间</td></tr>
+            <tr><td><code>Why</code></td><td>Because开头</td></tr>
+            <tr><td><code>How</code></td><td>方式/程度</td></tr>
+          </table>
+          <div class="rule-box" style="margin-top:10px">
+            写完答案后检查：<strong>我的答案第一个词，有没有直接回应疑问词？</strong>
+          </div>
+        </div>
+      </div>
+
+      <div class="q-block">
+        <div class="q-label">Q98 · 课文记忆偏差 (-1分)</div>
+        <div class="q-sentence">John put some wet clothes _____ the door.</div>
+        <div class="ans-row">
+          <span class="ans-tag ans-wrong">他答：at the bottom of</span>
+          <span class="ans-tag ans-right">正确：along the bottom of</span>
+        </div>
+        <div class="error-tag">记住了情节，但把along记成了at</div>
+        <div class="know-box">
+          <div class="know-title">at vs along</div>
+          <div class="know-text">
+            <strong style="color:var(--amber)">at</strong> the bottom of = 在底部某一点（静态位置）<br>
+            <strong style="color:var(--teal)">along</strong> the bottom of = 沿着底部（动态延伸，堵住整条缝）<br>
+            <br>
+            <span style="color:var(--text-muted);font-size:12px">这种"差不多记住"比完全不记得更危险——自己不会意识到有问题</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="q-block">
+        <div class="q-label">作文语法错误 (-2分)</div>
+        <div class="wrong-right">
+          <div class="wr-row">
+            <span class="wr-icon">❌</span>
+            <span class="wr-text-wrong">We must to protect them.</span>
+          </div>
+          <div class="wr-row">
+            <span class="wr-icon">✅</span>
+            <span class="wr-text-right">We must protect them.</span>
+          </div>
+          <div class="wr-row" style="margin-top:6px">
+            <span class="wr-icon">❌</span>
+            <span class="wr-text-wrong">To be in a part of them</span>
+          </div>
+          <div class="wr-row">
+            <span class="wr-icon">✅</span>
+            <span class="wr-text-right">To be a part of them</span>
+          </div>
+        </div>
+        <div class="know-box">
+          <div class="know-title">情态动词后接动词原形（无to）</div>
+          <div class="know-text">can, could, may, might, <strong style="color:var(--teal)">must</strong>, shall, should, will, would, need</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- ==================== ACTIONS ==================== -->
+<div id="actions" class="section">
+
+  <div class="section-label">按优先级排列 · 从第一项开始</div>
+
+  <div class="action-cards">
+
+    <div class="action-card">
+      <div class="action-header">
+        <span class="action-priority p1">P1 · 最高优先</span>
+        <div class="action-title">非谓语动词——建立判断流程</div>
+      </div>
+      <div class="action-body">
+        <div class="action-why">三道题连续出错，失分最集中，影响最广，必须优先攻克</div>
+        <div class="action-steps">
+          <div class="action-step">
+            <div class="step-dot"></div>
+            <div class="step-text">整理<strong>"只接doing"和"只接to do"</strong>的动词分类表，每个动词配一个例句，重点是理解"为什么"而非背规则</div>
+          </div>
+          <div class="action-step">
+            <div class="step-dot"></div>
+            <div class="step-text">把<strong>forget/remember/stop/try</strong>的两种用法各配一对对比例句，直到能不假思索区分</div>
+          </div>
+          <div class="action-step">
+            <div class="step-dot"></div>
+            <div class="step-text">每天做5道非谓语动词专项选择题，<strong>每题写出判断理由</strong>，不只是选答案</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="action-card">
+      <div class="action-header">
+        <span class="action-priority p2">P2 · 高优先</span>
+        <div class="action-title">养成"代入验证"习惯</div>
+      </div>
+      <div class="action-body">
+        <div class="action-why">一个习惯覆盖多类错误，Q47/Q50/Q74/Q75均可避免</div>
+        <div class="action-steps">
+          <div class="action-step">
+            <div class="step-dot"></div>
+            <div class="step-text">每次选完答案，<strong>强制把答案代入原句读一遍</strong>，出声问自己："这句话逻辑通顺吗？"</div>
+          </div>
+          <div class="action-step">
+            <div class="step-dot"></div>
+            <div class="step-text">词形变化题做完<strong>三步检查</strong>：时态对不对 → 单复数对不对 → 拼写完整不完整</div>
+          </div>
+          <div class="action-step">
+            <div class="step-dot"></div>
+            <div class="step-text">做够20道题后这个动作会变成本能，坚持两周</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="action-card">
+      <div class="action-header">
+        <span class="action-priority p3">P3 · 重要</span>
+        <div class="action-title">状语从句——逻辑关系判断</div>
+      </div>
+      <div class="action-body">
+        <div class="action-why">As多义性是高频干扰源，需要建立先判断逻辑再选词的流程</div>
+        <div class="action-steps">
+          <div class="action-step">
+            <div class="step-dot"></div>
+            <div class="step-text">拿10个含although/as/because/when的句子，<strong>去掉连接词，只读两个分句</strong>，练习快速判断逻辑关系</div>
+          </div>
+          <div class="action-step">
+            <div class="step-dot"></div>
+            <div class="step-text">专门练习As的四种用法，各造一个例句，彻底区分</div>
+          </div>
+          <div class="action-step">
+            <div class="step-dot"></div>
+            <div class="step-text">记住规则：<strong>Although后不能再用but</strong>，中文"虽然...但是"英文只用一个</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="action-card">
+      <div class="action-header">
+        <span class="action-priority p4">P4 · 重要</span>
+        <div class="action-title">词组搭配——专项积累</div>
+      </div>
+      <div class="action-body">
+        <div class="action-why">stand for引申义、either...or配对，都是高频考点</div>
+        <div class="action-steps">
+          <div class="action-step">
+            <div class="step-dot"></div>
+            <div class="step-text">整理"动词+介词"搭配表，重点：<strong>stand for, look for, wait for, ask for, care for</strong>，每个配中文释义和例句</div>
+          </div>
+          <div class="action-step">
+            <div class="step-dot"></div>
+            <div class="step-text">记住四组关联连词配对：either...or / neither...nor / both...and / not only...but also</div>
+          </div>
+          <div class="action-step">
+            <div class="step-dot"></div>
+            <div class="step-text">做题时<strong>看到or/nor/but also，立刻往前找配对词</strong>，这是一个往前扫描的意识</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="action-card">
+      <div class="action-header">
+        <span class="action-priority p5">P5 · 持续</span>
+        <div class="action-title">阅读理解——审题流程训练</div>
+      </div>
+      <div class="action-body">
+        <div class="action-why">Q69答非所问，Q55未用语境推断，是可以训练的技能</div>
+        <div class="action-steps">
+          <div class="action-step">
+            <div class="step-dot"></div>
+            <div class="step-text">做回答问题题时，<strong>先圈出疑问词</strong>，写完答案检查第一个词是否直接回应疑问词</div>
+          </div>
+          <div class="action-step">
+            <div class="step-dot"></div>
+            <div class="step-text">词义猜测题：<strong>不认识单词不要猜</strong>，读前后两句，判断情感倾向（积极/消极），再用排除法</div>
+          </div>
+          <div class="action-step">
+            <div class="step-dot"></div>
+            <div class="step-text">每次练习后对答案，专门记录"找到信息但层次错"的题，这是最值得关注的失分模式</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="action-card">
+      <div class="action-header">
+        <span class="action-priority p6">P6 · 持续</span>
+        <div class="action-title">拼写与课文——精确记忆</div>
+      </div>
+      <div class="action-body">
+        <div class="action-why">拼写错误是最不该丢的分；课文"差不多记住"比不记得更危险</div>
+        <div class="action-steps">
+          <div class="action-step">
+            <div class="step-dot"></div>
+            <div class="step-text">建一个<strong>易错词本</strong>，从convenient开始，每周新增5个高频易错词，每次写3遍，第二天默写</div>
+          </div>
+          <div class="action-step">
+            <div class="step-dot"></div>
+            <div class="step-text">课文默写不只背大意，<strong>精确到每一个介词和搭配</strong>，尤其是along/at/by/with这类容易混的小词</div>
+          </div>
+          <div class="action-step">
+            <div class="step-dot"></div>
+            <div class="step-text">背完之后<strong>闭卷默写关键句</strong>，而不只是出声朗读，默写能暴露"以为记住了"的盲点</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="summary-footer">
+    <h3>核心结论</h3>
+    <p>这次考试的错误不是随机的。<strong style="color:var(--text)">他知道很多规则，但规则是模糊的，执行是不完整的，验证是缺失的。</strong>从"知道"到"会用"再到"用对"，中间差了两步——精确化和验证。这两步建立起来，下次考试的分数会有明显提升。错误是宝藏，每一道错题指向一个可以被攻克的具体缺口。</p>
+  </div>
+
+</div>
+
+<script>
+function showSection(id) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  event.target.classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function scrollToDetail(id) {
+  setTimeout(() => {
+    const el = document.getElementById(id);
+    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }, 100);
+}
+</script>
+
+</body>
+</html>
