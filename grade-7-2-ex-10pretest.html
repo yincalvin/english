@@ -1,0 +1,1140 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>英语·第十讲小测·错题报告</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700&family=JetBrains+Mono:wght@400;600&family=Noto+Sans+SC:wght@300;400;500&display=swap');
+
+  :root {
+    --bg: #0f0f13;
+    --surface: #17171f;
+    --card: #1e1e2a;
+    --border: #2a2a3a;
+    --accent: #e8a838;
+    --accent2: #5b8cff;
+    --accent3: #ff6b6b;
+    --accent4: #4ecb8d;
+    --text: #e8e8f0;
+    --text-dim: #8888a8;
+    --text-muted: #555568;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Noto Sans SC', sans-serif;
+    font-size: 16px;
+    line-height: 1.7;
+    min-height: 100vh;
+  }
+
+  /* Header */
+  .header {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    padding: 20px 16px 0;
+  }
+  .header-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    margin-bottom: 16px;
+  }
+  .subject-tag {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--accent);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    background: rgba(232,168,56,0.1);
+    padding: 4px 10px;
+    border-radius: 4px;
+    border: 1px solid rgba(232,168,56,0.2);
+  }
+  .score-badge {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    color: var(--accent4);
+    background: rgba(78,203,141,0.1);
+    padding: 4px 12px;
+    border-radius: 4px;
+    border: 1px solid rgba(78,203,141,0.2);
+  }
+  .header h1 {
+    font-family: 'Noto Serif SC', serif;
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 4px;
+  }
+  .header-sub {
+    font-size: 13px;
+    color: var(--text-dim);
+    margin-bottom: 16px;
+  }
+
+  /* Stats row */
+  .stats-row {
+    display: flex;
+    gap: 0;
+    border-top: 1px solid var(--border);
+  }
+  .stat {
+    flex: 1;
+    padding: 12px 8px;
+    text-align: center;
+    border-right: 1px solid var(--border);
+  }
+  .stat:last-child { border-right: none; }
+  .stat-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 22px;
+    font-weight: 600;
+    color: var(--accent);
+    display: block;
+  }
+  .stat-label {
+    font-size: 11px;
+    color: var(--text-muted);
+    margin-top: 2px;
+  }
+
+  /* Tabs */
+  .tab-bar {
+    display: flex;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  .tab-btn {
+    flex: 1;
+    min-width: 80px;
+    padding: 12px 8px;
+    background: none;
+    border: none;
+    color: var(--text-muted);
+    font-size: 13px;
+    font-family: 'Noto Sans SC', sans-serif;
+    cursor: pointer;
+    border-bottom: 2px solid transparent;
+    transition: all 0.2s;
+    white-space: nowrap;
+  }
+  .tab-btn.active {
+    color: var(--accent);
+    border-bottom-color: var(--accent);
+  }
+
+  /* Content */
+  .tab-content { display: none; padding: 16px; }
+  .tab-content.active { display: block; }
+
+  /* Cards */
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 16px;
+    margin-bottom: 12px;
+  }
+  .card-title {
+    font-family: 'Noto Serif SC', serif;
+    font-size: 15px;
+    font-weight: 600;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  /* Tag */
+  .tag {
+    display: inline-block;
+    font-size: 11px;
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-family: 'JetBrains Mono', monospace;
+  }
+  .tag-vocab { background: rgba(91,140,255,0.15); color: var(--accent2); border: 1px solid rgba(91,140,255,0.25); }
+  .tag-memory { background: rgba(255,107,107,0.15); color: var(--accent3); border: 1px solid rgba(255,107,107,0.25); }
+  .tag-rule { background: rgba(232,168,56,0.15); color: var(--accent); border: 1px solid rgba(232,168,56,0.25); }
+  .tag-verify { background: rgba(78,203,141,0.15); color: var(--accent4); border: 1px solid rgba(78,203,141,0.25); }
+
+  /* Table */
+  .tbl { width: 100%; border-collapse: collapse; font-size: 14px; }
+  .tbl th {
+    background: rgba(255,255,255,0.04);
+    padding: 10px 8px;
+    text-align: left;
+    font-size: 12px;
+    color: var(--text-muted);
+    font-weight: 500;
+    border-bottom: 1px solid var(--border);
+  }
+  .tbl td {
+    padding: 10px 8px;
+    border-bottom: 1px solid rgba(255,255,255,0.04);
+    vertical-align: top;
+  }
+  .tbl tr:last-child td { border-bottom: none; }
+  .wrong { color: var(--accent3); font-family: 'JetBrains Mono', monospace; font-size: 13px; }
+  .right { color: var(--accent4); font-family: 'JetBrains Mono', monospace; font-size: 13px; }
+
+  /* Analysis block */
+  .analysis-item {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    margin-bottom: 16px;
+    overflow: hidden;
+  }
+  .analysis-header {
+    padding: 14px 16px;
+    background: rgba(255,255,255,0.03);
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .qnum {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    color: var(--accent);
+    font-weight: 600;
+  }
+  .analysis-body { padding: 16px; }
+
+  .wrong-right {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    margin-bottom: 14px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 14px;
+    flex-wrap: wrap;
+  }
+  .arrow { color: var(--text-muted); }
+
+  .rule-box {
+    background: rgba(232,168,56,0.06);
+    border: 1px solid rgba(232,168,56,0.15);
+    border-radius: 8px;
+    padding: 14px;
+    margin: 12px 0;
+  }
+  .rule-title {
+    font-size: 12px;
+    color: var(--accent);
+    font-weight: 600;
+    margin-bottom: 8px;
+    letter-spacing: 1px;
+  }
+
+  .example-box {
+    background: rgba(91,140,255,0.06);
+    border-left: 3px solid var(--accent2);
+    padding: 10px 14px;
+    margin: 10px 0;
+    border-radius: 0 6px 6px 0;
+    font-size: 14px;
+  }
+  .example-cn {
+    color: var(--text-muted);
+    font-size: 13px;
+    margin-top: 4px;
+  }
+
+  .tip-box {
+    background: rgba(78,203,141,0.06);
+    border: 1px solid rgba(78,203,141,0.15);
+    border-radius: 8px;
+    padding: 12px 14px;
+    margin: 12px 0;
+    font-size: 14px;
+  }
+  .tip-title {
+    font-size: 12px;
+    color: var(--accent4);
+    font-weight: 600;
+    margin-bottom: 6px;
+    letter-spacing: 1px;
+  }
+
+  /* Knowledge tab */
+  .know-section {
+    margin-bottom: 24px;
+  }
+  .know-title {
+    font-family: 'Noto Serif SC', serif;
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--accent);
+    margin-bottom: 14px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .phrase-table { width: 100%; border-collapse: collapse; font-size: 14px; margin-bottom: 12px; }
+  .phrase-table th {
+    background: rgba(255,255,255,0.04);
+    padding: 8px 10px;
+    text-align: left;
+    color: var(--text-muted);
+    font-size: 12px;
+    border-bottom: 1px solid var(--border);
+  }
+  .phrase-table td {
+    padding: 10px;
+    border-bottom: 1px solid rgba(255,255,255,0.04);
+    vertical-align: top;
+  }
+  .phrase { font-family: 'JetBrains Mono', monospace; color: var(--accent2); font-size: 13px; }
+  .meaning { font-size: 14px; }
+  .eg { font-size: 13px; color: var(--text-dim); font-style: italic; margin-top: 3px; }
+  .eg-cn { font-size: 12px; color: var(--text-muted); margin-top: 2px; }
+
+  /* Practice tab */
+  .practice-item {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 16px;
+    margin-bottom: 14px;
+  }
+  .practice-q {
+    font-size: 15px;
+    margin-bottom: 14px;
+    line-height: 1.6;
+  }
+  .q-num-badge {
+    display: inline-block;
+    background: var(--accent);
+    color: #000;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 2px 7px;
+    border-radius: 4px;
+    margin-right: 8px;
+  }
+  .options { display: flex; flex-direction: column; gap: 8px; margin-bottom: 12px; }
+  .option-btn {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    padding: 10px 14px;
+    color: var(--text);
+    font-size: 14px;
+    font-family: 'Noto Sans SC', sans-serif;
+    text-align: left;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .option-btn:hover { background: rgba(255,255,255,0.08); border-color: rgba(255,255,255,0.2); }
+  .option-btn.correct { background: rgba(78,203,141,0.15); border-color: var(--accent4); color: var(--accent4); }
+  .option-btn.wrong { background: rgba(255,107,107,0.15); border-color: var(--accent3); color: var(--accent3); }
+  .option-btn:disabled { cursor: default; }
+
+  .fill-input {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    padding: 10px 14px;
+    color: var(--text);
+    font-size: 15px;
+    font-family: 'JetBrains Mono', monospace;
+    width: 100%;
+    outline: none;
+    margin-bottom: 8px;
+  }
+  .fill-input:focus { border-color: var(--accent2); }
+  .fill-input.correct { border-color: var(--accent4); background: rgba(78,203,141,0.08); }
+  .fill-input.wrong { border-color: var(--accent3); background: rgba(255,107,107,0.08); }
+
+  .check-btn {
+    background: var(--accent);
+    color: #000;
+    border: none;
+    border-radius: 7px;
+    padding: 9px 20px;
+    font-size: 14px;
+    font-family: 'Noto Sans SC', sans-serif;
+    font-weight: 500;
+    cursor: pointer;
+    transition: opacity 0.15s;
+  }
+  .check-btn:hover { opacity: 0.85; }
+
+  .explanation {
+    display: none;
+    margin-top: 12px;
+    background: rgba(255,255,255,0.03);
+    border-radius: 7px;
+    padding: 12px 14px;
+    font-size: 14px;
+    border-left: 3px solid var(--accent);
+  }
+  .explanation.show { display: block; }
+  .exp-title { font-size: 12px; color: var(--accent); font-weight: 600; margin-bottom: 6px; letter-spacing: 1px; }
+
+  /* section divider */
+  .section-label {
+    font-size: 12px;
+    color: var(--text-muted);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin: 20px 0 10px;
+    font-family: 'JetBrains Mono', monospace;
+  }
+
+  /* root cause box */
+  .root-box {
+    background: rgba(255,107,107,0.06);
+    border: 1px solid rgba(255,107,107,0.2);
+    border-radius: 8px;
+    padding: 12px 14px;
+    font-size: 14px;
+    margin: 12px 0;
+  }
+  .root-title { font-size: 12px; color: var(--accent3); font-weight: 600; margin-bottom: 6px; letter-spacing: 1px; }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-top">
+    <span class="subject-tag">英语</span>
+    <span class="score-badge">2026 春季 · 第十讲</span>
+  </div>
+  <h1>第十讲小测·错题报告</h1>
+  <div class="header-sub">2026春季初一 · 单项选择 + 完成句子 + 范文默写</div>
+  <div class="stats-row">
+    <div class="stat"><span class="stat-num">8</span><span class="stat-label">错题数</span></div>
+    <div class="stat"><span class="stat-num">3</span><span class="stat-label">错误类型</span></div>
+    <div class="stat"><span class="stat-num">go系列</span><span class="stat-label">主要考点</span></div>
+  </div>
+</div>
+
+<div class="tab-bar">
+  <button class="tab-btn active" onclick="switchTab('overview')">错题总览</button>
+  <button class="tab-btn" onclick="switchTab('analysis')">深度分析</button>
+  <button class="tab-btn" onclick="switchTab('knowledge')">知识强化</button>
+  <button class="tab-btn" onclick="switchTab('practice')">配套练习</button>
+</div>
+
+<!-- TAB 1: 错题总览 -->
+<div id="tab-overview" class="tab-content active">
+  <div class="section-label">完成句子</div>
+  <div class="card">
+    <table class="tbl">
+      <thead>
+        <tr>
+          <th>题号</th>
+          <th>错误答案</th>
+          <th>正确答案</th>
+          <th>错误类型</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Q23</td>
+          <td><span class="wrong">go after</span></td>
+          <td><span class="right">go through</span></td>
+          <td><span class="tag tag-vocab">词汇缺口</span></td>
+        </tr>
+        <tr>
+          <td>Q24</td>
+          <td><span class="wrong">go after</span></td>
+          <td><span class="right">go out</span></td>
+          <td><span class="tag tag-vocab">词汇缺口</span></td>
+        </tr>
+        <tr>
+          <td>Q25</td>
+          <td><span class="wrong">goes through</span></td>
+          <td><span class="right">goes around</span></td>
+          <td><span class="tag tag-vocab">词汇缺口</span></td>
+        </tr>
+        <tr>
+          <td>Q27</td>
+          <td><span class="wrong">All in all</span></td>
+          <td><span class="right">As a result</span></td>
+          <td><span class="tag tag-rule">规则模糊</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="section-label">范文默写</div>
+  <div class="card">
+    <table class="tbl">
+      <thead>
+        <tr>
+          <th>位置</th>
+          <th>错误</th>
+          <th>正确</th>
+          <th>类型</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>第三段</td>
+          <td><span class="wrong">photo choice</span></td>
+          <td><span class="right">other choice</span></td>
+          <td><span class="tag tag-memory">记忆偏差</span></td>
+        </tr>
+        <tr>
+          <td>结尾句</td>
+          <td><span class="wrong">漏写后半句</span></td>
+          <td><span class="right">saving water to people around us</span></td>
+          <td><span class="tag tag-memory">记忆偏差</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="section-label">单项选择</div>
+  <div class="card">
+    <table class="tbl">
+      <thead>
+        <tr>
+          <th>题号</th>
+          <th>题目</th>
+          <th>学生选</th>
+          <th>正确答案</th>
+          <th>类型</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Q3</td>
+          <td style="font-size:13px;">The number of tourists... _____ increased</td>
+          <td><span class="wrong">C. is</span></td>
+          <td><span class="right">A. has</span></td>
+          <td><span class="tag tag-rule">规则模糊</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="card" style="border-color: rgba(232,168,56,0.25);">
+    <div class="card-title">📌 本次核心问题</div>
+    <p style="font-size:14px; color:var(--text-dim); line-height:1.8;">
+      这次失分集中在两个地方：<br>
+      <strong style="color:var(--accent);">① go系列短语</strong>——Q23/Q24/Q25 全部混淆，说明 go 短语没有系统记忆，是词汇缺口。<br>
+      <strong style="color:var(--accent);">② 范文没记准</strong>——"photo"替代"other"，以及漏写结尾，都是"记了大意，细节没到位"。
+    </p>
+  </div>
+</div>
+
+<!-- TAB 2: 深度分析 -->
+<div id="tab-analysis" class="tab-content">
+
+  <!-- Q23 -->
+  <div class="analysis-item">
+    <div class="analysis-header">
+      <span class="qnum">Q23 · 完成句子</span>
+      <span class="tag tag-vocab">词汇缺口</span>
+    </div>
+    <div class="analysis-body">
+      <p style="font-size:14px; color:var(--text-dim); margin-bottom:10px;">这位老人在战时经历了很多苦难。</p>
+      <div class="wrong-right">
+        <span class="wrong">go after</span>
+        <span class="arrow">→</span>
+        <span class="right">go through</span>
+      </div>
+      <div class="root-box">
+        <div class="root-title">⚠ 错误原因</div>
+        "go after" 的意思是"追赶、追求"，不是"经历"。<br>
+        "经历苦难"要用 <strong>go through</strong>，意思是"穿越/经历（困难）"。
+      </div>
+      <div class="rule-box">
+        <div class="rule-title">📖 go through 的用法</div>
+        go through = 经历（困难、痛苦、变化）<br><br>
+        <strong>记忆方法：</strong>想象一个人要穿过（through）一段艰难的路——这就是"经历苦难"。
+      </div>
+      <div class="example-box">
+        She went through a lot of difficulties last year.<br>
+        <div class="example-cn">她去年经历了很多困难。</div>
+      </div>
+      <div class="example-box">
+        He went through hardships in the war.<br>
+        <div class="example-cn">他在战争中经历了苦难。</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Q24 -->
+  <div class="analysis-item">
+    <div class="analysis-header">
+      <span class="qnum">Q24 · 完成句子</span>
+      <span class="tag tag-vocab">词汇缺口</span>
+    </div>
+    <div class="analysis-body">
+      <p style="font-size:14px; color:var(--text-dim); margin-bottom:10px;">经过一个小时的努力，火熄灭了。</p>
+      <div class="wrong-right">
+        <span class="wrong">go after</span>
+        <span class="arrow">→</span>
+        <span class="right">go out</span>
+      </div>
+      <div class="root-box">
+        <div class="root-title">⚠ 错误原因</div>
+        连续两题都写了 "go after"，说明这个短语被过度使用了。<br>
+        "火熄灭" 是固定搭配：<strong>the fire goes out</strong>（灯和火熄灭都用 go out）。
+      </div>
+      <div class="rule-box">
+        <div class="rule-title">📖 go out 的核心用法</div>
+        go out = （灯、火）熄灭<br><br>
+        <strong>记忆方法：</strong>灯/火"出去了"（out）= 不见了 = 熄灭。这是英语里非常固定的用法。
+      </div>
+      <div class="example-box">
+        The lights went out during the storm.<br>
+        <div class="example-cn">暴风雨中灯灭了。</div>
+      </div>
+      <div class="example-box">
+        The fire went out after an hour's effort.<br>
+        <div class="example-cn">经过一小时的努力，火熄灭了。</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Q25 -->
+  <div class="analysis-item">
+    <div class="analysis-header">
+      <span class="qnum">Q25 · 完成句子</span>
+      <span class="tag tag-vocab">词汇缺口</span>
+    </div>
+    <div class="analysis-body">
+      <p style="font-size:14px; color:var(--text-dim); margin-bottom:10px;">这个消息在这个小镇上迅速传开。</p>
+      <div class="wrong-right">
+        <span class="wrong">goes through</span>
+        <span class="arrow">→</span>
+        <span class="right">goes around</span>
+      </div>
+      <div class="root-box">
+        <div class="root-title">⚠ 错误原因</div>
+        "消息传开"不是 go through，而是 <strong>go around</strong>（在人群中流传/传播）。<br>
+        go through 是"穿越/经历"，不是"传播"。
+      </div>
+      <div class="rule-box">
+        <div class="rule-title">📖 go around 的用法</div>
+        go around = （消息、谣言）流传、传播<br><br>
+        <strong>记忆方法：</strong>消息"转了一圈"（around）传遍了每个人——这就是"传开"。
+      </div>
+      <div class="example-box">
+        The news goes around quickly in this small town.<br>
+        <div class="example-cn">这个消息在小镇上传播得很快。</div>
+      </div>
+      <div class="example-box">
+        Rumours go around fast.<br>
+        <div class="example-cn">谣言传播得很快。</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Q27 -->
+  <div class="analysis-item">
+    <div class="analysis-header">
+      <span class="qnum">Q27 · 完成句子</span>
+      <span class="tag tag-rule">规则模糊</span>
+    </div>
+    <div class="analysis-body">
+      <p style="font-size:14px; color:var(--text-dim); margin-bottom:10px;">尽而言之，我们应该努力学习并保持健康。</p>
+      <div class="wrong-right">
+        <span class="wrong">All in all</span>
+        <span class="arrow">→</span>
+        <span class="right">As a result</span>
+      </div>
+      <div class="root-box">
+        <div class="root-title">⚠ 错误原因</div>
+        "All in all" = 总的来说（总结前文观点）<br>
+        "As a result" = 因此，结果（表示因果关系）<br><br>
+        中文"尽而言之"其实是"因此/结果"的意思，对应 As a result，不是 All in all。
+      </div>
+      <div class="rule-box">
+        <div class="rule-title">📖 总结类连接词对比</div>
+        <table style="width:100%; font-size:13px; border-collapse:collapse;">
+          <tr style="color:var(--text-muted); font-size:12px;">
+            <th style="padding:6px; text-align:left;">短语</th>
+            <th style="padding:6px; text-align:left;">意思</th>
+            <th style="padding:6px; text-align:left;">用途</th>
+          </tr>
+          <tr>
+            <td style="padding:6px;"><span class="phrase">All in all</span></td>
+            <td style="padding:6px;">总的来说</td>
+            <td style="padding:6px; font-size:12px; color:var(--text-dim);">总结多个观点</td>
+          </tr>
+          <tr>
+            <td style="padding:6px;"><span class="phrase">As a result</span></td>
+            <td style="padding:6px;">因此，结果</td>
+            <td style="padding:6px; font-size:12px; color:var(--text-dim);">表示因果关系</td>
+          </tr>
+          <tr>
+            <td style="padding:6px;"><span class="phrase">In conclusion</span></td>
+            <td style="padding:6px;">总而言之</td>
+            <td style="padding:6px; font-size:12px; color:var(--text-dim);">文章/作文结尾总结</td>
+          </tr>
+          <tr>
+            <td style="padding:6px;"><span class="phrase">In a word</span></td>
+            <td style="padding:6px;">一言以蔽之</td>
+            <td style="padding:6px; font-size:12px; color:var(--text-dim);">极简总结</td>
+          </tr>
+        </table>
+      </div>
+      <div class="tip-box">
+        <div class="tip-title">✅ 判断方法</div>
+        看前文有没有"原因"——有原因+得出结论 → <strong>As a result</strong><br>
+        列举了几点之后做总结 → <strong>All in all / In conclusion</strong>
+      </div>
+    </div>
+  </div>
+
+  <!-- 范文 photo -->
+  <div class="analysis-item">
+    <div class="analysis-header">
+      <span class="qnum">范文默写 · "photo choice"</span>
+      <span class="tag tag-memory">记忆偏差</span>
+    </div>
+    <div class="analysis-body">
+      <p style="font-size:14px; color:var(--text-dim); margin-bottom:10px;">it's a good _____ choice to use rice water...</p>
+      <div class="wrong-right">
+        <span class="wrong">photo</span>
+        <span class="arrow">→</span>
+        <span class="right">other</span>
+      </div>
+      <div class="root-box">
+        <div class="root-title">⚠ 错误原因</div>
+        "photo"和"other"发音有点像（都有/əʊ/的音），大脑"差不多记住了"，写的时候混淆了。<br>
+        这是记忆偏差的典型：记了个模糊印象，填题时填了个"感觉像"的词。
+      </div>
+      <div class="tip-box">
+        <div class="tip-title">✅ 原句</div>
+        it's a good <strong>other</strong> choice to use rice water to water flowers or use washing water to flush the toilet.<br>
+        <div style="color:var(--text-muted); font-size:13px; margin-top:4px;">用淘米水浇花，或用洗衣水冲马桶，这是另一个好选择。</div>
+      </div>
+      <div class="rule-box">
+        <div class="rule-title">📖 记忆方法</div>
+        "other choice"= 另一个选择<br>
+        photo（照片）和 other（另一个）意思完全不同，<br>
+        记住：这句话在讲<strong>另一种省水方式</strong>，所以一定是 <strong>other</strong>（另一个）。
+      </div>
+    </div>
+  </div>
+
+  <!-- 范文结尾 -->
+  <div class="analysis-item">
+    <div class="analysis-header">
+      <span class="qnum">范文默写 · 结尾漏写</span>
+      <span class="tag tag-memory">记忆偏差</span>
+    </div>
+    <div class="analysis-body">
+      <p style="font-size:14px; color:var(--text-dim); margin-bottom:10px;">Let's start from now, starting from ourselves!</p>
+      <div class="root-box">
+        <div class="root-title">⚠ 错误原因</div>
+        结尾的完整内容是两句——漏写了第二句 "saving water to people around us"。<br>
+        这是范文背诵常见问题：背了"差不多"，到结尾松劲，漏掉后半部分。
+      </div>
+      <div class="tip-box">
+        <div class="tip-title">✅ 结尾完整版</div>
+        Only when everyone takes action together can we solve the water crisis. Let's start from now, starting from ourselves, <strong>saving water to people around us</strong>.<br>
+        <div style="color:var(--text-muted); font-size:13px; margin-top:4px;">只有当每个人共同行动，才能解决水危机。让我们从现在开始，从自身做起，向身边的人宣传节水。</div>
+      </div>
+      <div class="rule-box">
+        <div class="rule-title">📖 记忆技巧</div>
+        结尾三层结构：<br>
+        ① 从现在开始 → Let's start from now<br>
+        ② 从自身做起 → starting from ourselves<br>
+        ③ 影响身边人 → saving water to people around us<br><br>
+        背的时候默读完要问自己：<strong>三层都说了吗？</strong>
+      </div>
+    </div>
+  </div>
+
+  <!-- Q3 -->
+  <div class="analysis-item">
+    <div class="analysis-header">
+      <span class="qnum">Q3 · 单项选择</span>
+      <span class="tag tag-rule">规则模糊</span>
+    </div>
+    <div class="analysis-body">
+      <p style="font-size:14px; color:var(--text-dim); margin-bottom:10px;">The number of tourists visiting this city _____ increased this year.</p>
+      <div class="wrong-right">
+        <span class="wrong">C. is</span>
+        <span class="arrow">→</span>
+        <span class="right">A. has</span>
+      </div>
+      <div class="root-box">
+        <div class="root-title">⚠ 错误原因</div>
+        "The number of + 名词" 是固定结构，主语是 <strong>the number</strong>（这个数字），是单数。<br>
+        "this year" 暗示现在完成时，要用 <strong>has</strong>，不是 is。<br>
+        选 is 是把 "increased" 当成形容词了——但这里 increased 是动词（现在完成时）。
+      </div>
+      <div class="rule-box">
+        <div class="rule-title">📖 两个重要规则</div>
+        <strong>规则①：The number of + 名词 → 单数谓语</strong><br>
+        The number of students <strong>is</strong> 30.（学生人数是30）<br><br>
+        <strong>规则②：A number of + 名词 → 复数谓语</strong><br>
+        A number of students <strong>are</strong> late.（许多学生迟到了）<br><br>
+        <span style="color:var(--accent); font-size:13px;">记忆口诀：The number → 单数；A number → 复数</span>
+      </div>
+      <div class="rule-box" style="background:rgba(91,140,255,0.06); border-color:rgba(91,140,255,0.2);">
+        <div class="rule-title" style="color:var(--accent2);">📖 时态判断</div>
+        "increased this year" = 今年（已经）增加了 → 现在完成时<br>
+        现在完成时：<strong>has/have + 过去分词</strong><br>
+        主语 the number = 单数 → 用 <strong>has</strong>
+      </div>
+      <div class="example-box">
+        The number of tourists has increased this year.<br>
+        <div class="example-cn">今年游客数量增加了。</div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- TAB 3: 知识强化 -->
+<div id="tab-knowledge" class="tab-content">
+
+  <div class="know-section">
+    <div class="know-title">go 系列短语·完整对照表</div>
+    <table class="phrase-table">
+      <thead>
+        <tr>
+          <th>短语</th>
+          <th>意思</th>
+          <th>例句</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><span class="phrase">go through</span></td>
+          <td class="meaning">经历（困难）；仔细检查</td>
+          <td>
+            <div class="eg">She went through many difficulties.</div>
+            <div class="eg-cn">她经历了很多困难。</div>
+          </td>
+        </tr>
+        <tr>
+          <td><span class="phrase">go out</span></td>
+          <td class="meaning">（灯/火）熄灭；出去</td>
+          <td>
+            <div class="eg">The fire went out after an hour.</div>
+            <div class="eg-cn">一小时后火熄灭了。</div>
+          </td>
+        </tr>
+        <tr>
+          <td><span class="phrase">go around</span></td>
+          <td class="meaning">（消息）传播、流传</td>
+          <td>
+            <div class="eg">The news goes around quickly.</div>
+            <div class="eg-cn">消息传播得很快。</div>
+          </td>
+        </tr>
+        <tr>
+          <td><span class="phrase">go after</span></td>
+          <td class="meaning">追赶；追求</td>
+          <td>
+            <div class="eg">The dog went after the cat.</div>
+            <div class="eg-cn">狗追着猫跑。</div>
+          </td>
+        </tr>
+        <tr>
+          <td><span class="phrase">go on</span></td>
+          <td class="meaning">继续；（计划）进行</td>
+          <td>
+            <div class="eg">Please go on with your story.</div>
+            <div class="eg-cn">请继续讲你的故事。</div>
+          </td>
+        </tr>
+        <tr>
+          <td><span class="phrase">go over</span></td>
+          <td class="meaning">复习；检查</td>
+          <td>
+            <div class="eg">We need to go over the key points.</div>
+            <div class="eg-cn">我们需要复习重点。</div>
+          </td>
+        </tr>
+        <tr>
+          <td><span class="phrase">go away</span></td>
+          <td class="meaning">走开；离开</td>
+          <td>
+            <div class="eg">Go away! I don't want to see you.</div>
+            <div class="eg-cn">走开！我不想见你。</div>
+          </td>
+        </tr>
+        <tr>
+          <td><span class="phrase">go for</span></td>
+          <td class="meaning">追求；努力争取</td>
+          <td>
+            <div class="eg">He decided to go for his dream.</div>
+            <div class="eg-cn">他决定追求自己的梦想。</div>
+          </td>
+        </tr>
+        <tr>
+          <td><span class="phrase">go by</span></td>
+          <td class="meaning">（时间）流逝</td>
+          <td>
+            <div class="eg">As time goes by, things change.</div>
+            <div class="eg-cn">随着时间流逝，事情在变化。</div>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="know-section">
+    <div class="know-title">连接词·总结 vs 因果</div>
+    <table class="phrase-table">
+      <thead>
+        <tr>
+          <th>短语</th>
+          <th>意思</th>
+          <th>什么时候用</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><span class="phrase">As a result</span></td>
+          <td class="meaning">因此，结果</td>
+          <td style="font-size:13px; color:var(--text-dim);">前文有原因，后文说结果</td>
+        </tr>
+        <tr>
+          <td><span class="phrase">All in all</span></td>
+          <td class="meaning">总的来说</td>
+          <td style="font-size:13px; color:var(--text-dim);">列举了几点之后做总结</td>
+        </tr>
+        <tr>
+          <td><span class="phrase">In conclusion</span></td>
+          <td class="meaning">总而言之</td>
+          <td style="font-size:13px; color:var(--text-dim);">作文/文章结尾正式总结</td>
+        </tr>
+        <tr>
+          <td><span class="phrase">Therefore</span></td>
+          <td class="meaning">所以，因此</td>
+          <td style="font-size:13px; color:var(--text-dim);">因果关系，比 As a result 更正式</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="know-section">
+    <div class="know-title">The number of vs A number of</div>
+    <div class="card">
+      <table class="phrase-table">
+        <thead>
+          <tr><th>结构</th><th>谓语用</th><th>例句</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><span class="phrase">The number of + 名词</span></td>
+            <td style="color:var(--accent4);">单数（is/has）</td>
+            <td>
+              <div class="eg">The number of students <strong>is</strong> 30.</div>
+              <div class="eg-cn">学生人数是30。</div>
+            </td>
+          </tr>
+          <tr>
+            <td><span class="phrase">A number of + 名词</span></td>
+            <td style="color:var(--accent2);">复数（are/have）</td>
+            <td>
+              <div class="eg">A number of students <strong>are</strong> absent.</div>
+              <div class="eg-cn">很多学生缺席了。</div>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="tip-box" style="margin-top:8px;">
+        <div class="tip-title">✅ 口诀</div>
+        <strong>The number</strong> = 这个数字本身（单数）<br>
+        <strong>A number of</strong> = 许多（修饰后面的人/物，复数）
+      </div>
+    </div>
+  </div>
+
+  <div class="know-section">
+    <div class="know-title">范文结尾·完整版</div>
+    <div class="card">
+      <p style="font-size:14px; line-height:2; color:var(--text-dim);">
+        Only when everyone takes action together can we solve the water crisis.<br>
+        Let's start from now, starting from ourselves,<br>
+        <strong style="color:var(--accent4);">saving water to people around us</strong>.
+      </p>
+      <div class="tip-box" style="margin-top:12px;">
+        <div class="tip-title">✅ 三层结构</div>
+        ① Let's start from now（从现在）<br>
+        ② starting from ourselves（从自身）<br>
+        ③ saving water to people around us（影响身边人）
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- TAB 4: 配套练习 -->
+<div id="tab-practice" class="tab-content">
+
+  <div class="section-label">go 系列短语</div>
+
+  <!-- P1 -->
+  <div class="practice-item">
+    <div class="practice-q"><span class="q-num-badge">1</span>选出正确答案：火灾经过两小时扑灭了。The fire _____ after two hours.</div>
+    <div class="options">
+      <button class="option-btn" onclick="checkMC(this, false, 'p1')">A. went after</button>
+      <button class="option-btn" onclick="checkMC(this, false, 'p1')">B. went through</button>
+      <button class="option-btn" onclick="checkMC(this, true, 'p1')">C. went out</button>
+      <button class="option-btn" onclick="checkMC(this, false, 'p1')">D. went around</button>
+    </div>
+    <div class="explanation" id="exp-p1">
+      <div class="exp-title">解析</div>
+      "灯/火熄灭" 固定用 <strong>go out</strong>。<br>
+      go after = 追赶；go through = 经历；go around = 传播。
+    </div>
+  </div>
+
+  <!-- P2 -->
+  <div class="practice-item">
+    <div class="practice-q"><span class="q-num-badge">2</span>选出正确答案：这个谣言在班里迅速传开。The rumour _____ quickly in the class.</div>
+    <div class="options">
+      <button class="option-btn" onclick="checkMC(this, false, 'p2')">A. went out</button>
+      <button class="option-btn" onclick="checkMC(this, true, 'p2')">B. went around</button>
+      <button class="option-btn" onclick="checkMC(this, false, 'p2')">C. went through</button>
+      <button class="option-btn" onclick="checkMC(this, false, 'p2')">D. went after</button>
+    </div>
+    <div class="explanation" id="exp-p2">
+      <div class="exp-title">解析</div>
+      "消息/谣言传播" 用 <strong>go around</strong>。<br>
+      想象消息"转了一圈"传遍每个人。
+    </div>
+  </div>
+
+  <!-- P3 -->
+  <div class="practice-item">
+    <div class="practice-q"><span class="q-num-badge">3</span>填空：他在童年经历了很多苦难。He _____ _____ many hardships in his childhood.</div>
+    <input class="fill-input" id="fill-p3" placeholder="输入两个单词，空格分开">
+    <button class="check-btn" onclick="checkFill('p3', ['went through', 'went  through'])">检查</button>
+    <div class="explanation" id="exp-p3">
+      <div class="exp-title">解析</div>
+      答案：<strong>went through</strong><br>
+      go through = 经历（困难）。过去式用 went。
+    </div>
+  </div>
+
+  <!-- P4 -->
+  <div class="practice-item">
+    <div class="practice-q"><span class="q-num-badge">4</span>判断：选出表示"因果关系"的连接词。</div>
+    <div class="options">
+      <button class="option-btn" onclick="checkMC(this, false, 'p4')">A. All in all</button>
+      <button class="option-btn" onclick="checkMC(this, true, 'p4')">B. As a result</button>
+      <button class="option-btn" onclick="checkMC(this, false, 'p4')">C. In conclusion</button>
+      <button class="option-btn" onclick="checkMC(this, false, 'p4')">D. In a word</button>
+    </div>
+    <div class="explanation" id="exp-p4">
+      <div class="exp-title">解析</div>
+      <strong>As a result</strong> = 因此（有原因→有结果）<br>
+      All in all / In conclusion / In a word 都是"总结"，不表示因果。
+    </div>
+  </div>
+
+  <div class="section-label">The number of vs A number of</div>
+
+  <!-- P5 -->
+  <div class="practice-item">
+    <div class="practice-q"><span class="q-num-badge">5</span>选出正确答案：The number of books in the library _____ increased recently.</div>
+    <div class="options">
+      <button class="option-btn" onclick="checkMC(this, true, 'p5')">A. has</button>
+      <button class="option-btn" onclick="checkMC(this, false, 'p5')">B. have</button>
+      <button class="option-btn" onclick="checkMC(this, false, 'p5')">C. is</button>
+      <button class="option-btn" onclick="checkMC(this, false, 'p5')">D. are</button>
+    </div>
+    <div class="explanation" id="exp-p5">
+      <div class="exp-title">解析</div>
+      The number of + 名词 → 主语是 <strong>the number</strong>（单数）<br>
+      "recently" 暗示现在完成时 → 用 <strong>has</strong>（单数）。
+    </div>
+  </div>
+
+  <!-- P6 -->
+  <div class="practice-item">
+    <div class="practice-q"><span class="q-num-badge">6</span>选出正确答案：A number of students _____ absent today.</div>
+    <div class="options">
+      <button class="option-btn" onclick="checkMC(this, false, 'p6')">A. is</button>
+      <button class="option-btn" onclick="checkMC(this, true, 'p6')">B. are</button>
+      <button class="option-btn" onclick="checkMC(this, false, 'p6')">C. has</button>
+      <button class="option-btn" onclick="checkMC(this, false, 'p6')">D. have</button>
+    </div>
+    <div class="explanation" id="exp-p6">
+      <div class="exp-title">解析</div>
+      A number of + 名词 → "许多学生"（复数含义）→ 用 <strong>are</strong>。<br>
+      记住：A number of = many，后面谓语用复数。
+    </div>
+  </div>
+
+  <div class="section-label">范文默写·精准填空</div>
+
+  <!-- P7 -->
+  <div class="practice-item">
+    <div class="practice-q"><span class="q-num-badge">7</span>填空：it's a good _____ choice to use rice water to water flowers.</div>
+    <input class="fill-input" id="fill-p7" placeholder="填一个单词">
+    <button class="check-btn" onclick="checkFill('p7', ['other'])">检查</button>
+    <div class="explanation" id="exp-p7">
+      <div class="exp-title">解析</div>
+      答案：<strong>other</strong>（另一个）<br>
+      photo（照片）和 other 发音有点像，但意思完全不同。<br>
+      这句在说"另一种省水方式"，所以填 other。
+    </div>
+  </div>
+
+  <!-- P8 -->
+  <div class="practice-item">
+    <div class="practice-q"><span class="q-num-badge">8</span>填空：Let's start from now, starting from ourselves, _____ water to people around us.</div>
+    <input class="fill-input" id="fill-p8" placeholder="填一个单词">
+    <button class="check-btn" onclick="checkFill('p8', ['saving'])">检查</button>
+    <div class="explanation" id="exp-p8">
+      <div class="exp-title">解析</div>
+      答案：<strong>saving</strong><br>
+      完整结尾三层：从现在 → 从自身 → 向身边人宣传节水（saving water to people around us）。
+    </div>
+  </div>
+
+</div>
+
+<script>
+function switchTab(name) {
+  document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('tab-' + name).classList.add('active');
+  event.target.classList.add('active');
+}
+
+function checkMC(btn, isCorrect, groupId) {
+  const item = btn.closest('.practice-item');
+  const btns = item.querySelectorAll('.option-btn');
+  btns.forEach(b => b.disabled = true);
+  btn.classList.add(isCorrect ? 'correct' : 'wrong');
+  if (!isCorrect) {
+    btns.forEach(b => {
+      if (b.onclick.toString().includes('true')) b.classList.add('correct');
+    });
+  }
+  const exp = document.getElementById('exp-' + groupId);
+  if (exp) exp.classList.add('show');
+}
+
+function checkFill(id, answers) {
+  const input = document.getElementById('fill-' + id);
+  const val = input.value.trim().toLowerCase();
+  const correct = answers.some(a => val === a.toLowerCase());
+  input.classList.remove('correct', 'wrong');
+  input.classList.add(correct ? 'correct' : 'wrong');
+  const exp = document.getElementById('exp-' + id);
+  if (exp) exp.classList.add('show');
+}
+</script>
+</body>
+</html>
